@@ -29,7 +29,7 @@ void matmul_vectorization(const int *a, const int *b, int *c, size_t row_a, size
                 vint32m1_t vec_a = __riscv_vle32_v_i32m1(ptr_a, vl);
                 vint32m1_t vec_b = __riscv_vle32_v_i32m1(ptr_b, vl);
 
-                vec_s = __riscv_vmacc_vv_i32m1(vec_s, vec_a, vec_b, vl);
+                vec_s = __riscv_vmacc_vv_i32m1_tu(vec_s, vec_a, vec_b, vl);
             }
 
             vint32m1_t vec_sum;
